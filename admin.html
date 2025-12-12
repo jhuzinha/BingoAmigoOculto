@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Oculto - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎁 Amigo Oculto - Admin</h1>
+            <p class="subtitle">Veja todas as respostas dos participantes</p>
+        </header>
+
+        <!-- Loading -->
+        <section id="loading-section" class="section">
+            <p style="text-align: center;">Carregando dados...</p>
+        </section>
+
+        <!-- Erro -->
+        <section id="error-section" class="section" style="display: none;">
+            <div class="error-box">
+                <h2>❌ Sala não encontrada</h2>
+                <p>Verifique se o link está correto ou se a sala ainda existe.</p>
+            </div>
+        </section>
+
+        <!-- Conteúdo Admin -->
+        <section id="admin-content" class="section" style="display: none;">
+            <h2 id="room-title"></h2>
+            
+            <!-- Configurar Gabarito (se ainda não foi configurado) -->
+            <section id="gabarito-config-section" class="section" style="display: none;">
+                <h2>1. Configurar Gabarito</h2>
+                <p class="info">⚠️ <strong>Importante:</strong> Configure o gabarito correto. Depois não será possível alterar!</p>
+                <div id="gabarito-form" class="gabarito-form"></div>
+                <button id="save-gabarito-btn" onclick="saveGabarito()" class="btn-primary">Salvar Gabarito</button>
+            </section>
+
+            <!-- Gabarito (se já foi configurado) -->
+            <div id="gabarito-display-section" class="result-card" style="margin-bottom: 30px; display: none;">
+                <h3>✅ Gabarito</h3>
+                <div id="gabarito-display" class="pairs-list"></div>
+            </div>
+
+            <!-- Ranking -->
+            <div id="ranking-section" class="result-card" style="margin-bottom: 30px; display: none;">
+                <h3>🏆 Ranking - Quem Acertou Mais?</h3>
+                <div id="ranking-list" class="ranking-list"></div>
+            </div>
+
+            <!-- Respostas -->
+            <div class="result-card">
+                <h3>📊 Respostas dos Participantes</h3>
+                <div id="responses-count" style="margin: 15px 0; font-size: 1.1em; color: #667eea;">
+                    <strong>Total de tentativas: <span id="total-responses">0</span></strong>
+                </div>
+                <div id="responses-list" class="responses-list"></div>
+                <div id="no-gabarito-message" style="display: none; margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                    <p><strong>⚠️ Configure o gabarito acima para ver os resultados das tentativas!</strong></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin-gabarito.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+
