@@ -39,9 +39,6 @@ function loadRoom() {
             // Mostrar aviso que o gabarito ainda não foi configurado
             const guessSection = document.getElementById('guess-section');
             const info = document.createElement('div');
-            info.className = 'info';
-            info.style.marginBottom = '20px';
-            info.innerHTML = '💡 <strong>Faça suas tentativas!</strong> O gabarito será revelado depois que todos responderem.';
             guessSection.insertBefore(info, guessSection.querySelector('h2').nextSibling);
         }
         
